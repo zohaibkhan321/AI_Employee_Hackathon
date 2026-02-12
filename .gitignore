@@ -1,0 +1,125 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+venv/
+env/
+
+# Environment and secrets (NEVER COMMIT)
+.env
+.env.*
+.env.*.local
+config/.env
+credentials.json
+token.json
+token.pickle
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.csr
+*.cer
+*.der
+*.pem
+id_rsa*
+id_ed25519*
+*.pem
+*.key
+*.pkcs8
+*.jks
+*.keystore
+*.p12
+*.pfx
+
+# Google/Cloud credentials
+google-credentials*.json
+service-account*.json
+firebase-credentials*.json
+gcp-credentials*.json
+
+# API Keys and Tokens
+api_key*
+apikey*
+api-key*
+secret*
+secrets*
+*.secret
+*.token
+auth*.json
+session*.json
+oauth*.json
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+*.sql
+*.dump
+
+# Session and state files
+*.session
+*.state
+*.cache
+*.log
+logs/
+vault/Logs/**/*.md
+!vault/Logs/**/.gitkeep
+
+# Config files with sensitive data
+config/gmail_config.json
+config/*credentials*.json
+config/*token*.json
+config/*secret*.json
+config/*key*.json
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Node.js (for MCP servers)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Playwright
+.playwright/
+playwright-report/
+test-results/
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs (keep structure, ignore contents)
+vault/Logs/**/*.md
+!vault/Logs/**/.gitkeep
+*.log
+logs/
+log/
+*.log.*
+*.out
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+
+# UV lock file (optional - some teams commit this)
+# uv.lock
