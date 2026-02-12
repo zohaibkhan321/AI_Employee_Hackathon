@@ -1,25 +1,25 @@
 # Personal AI Employee
 
-> A "Digital FTE" - an autonomous AI agent that proactively manages personal and business affairs 24/7 using Claude Code as the executor and Obsidian as the management dashboard.
+> Your autonomous "Digital FTE" - a self-managing AI agent that handles personal and professional tasks around the clock, powered by Claude Code for execution and Obsidian for centralized management.
 
-## Overview
+## What is This?
 
-The Personal AI Employee is an autonomous agent system that:
+Personal AI Employee is an intelligent automation system designed to function as your digital full-time employee. It continuously:
 
-- **Monitors** your email, calendar, and other data sources (Perception)
-- **Analyzes** incoming items and creates action plans (Reasoning)
-- **Executes** approved actions like sending emails or scheduling (Action)
+- **Observes** your communications, appointments, and incoming data (Perception Layer)
+- **Processes** information and generates strategic action plans (Intelligence Layer)
+- **Implements** authorized tasks such as correspondence and scheduling (Execution Layer)
 
-All while keeping you in control through a Human-in-the-Loop approval workflow.
+Complete oversight maintained through an approval-based Human-in-the-Loop system.
 
 ```
 ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
-│   PERCEPTION    │────▶│    REASONING    │────▶│     ACTION      │
-│    (Watchers)   │     │  (Claude Code)  │     │  (MCP Servers)  │
+│   PERCEPTION    │────▶│   INTELLIGENCE  │────▶│    EXECUTION    │
+│  (Data Watchers)│     │  (Claude Code)  │     │  (MCP Servers)  │
 │                 │     │                 │     │                 │
-│ - Email         │     │ - Read vault    │     │ - Send email    │
-│ - Calendar      │     │ - Analyze       │     │ - Post social   │
-│ - Social        │     │ - Create plans  │     │ - Make payments │
+│ - Email Mon.    │     │ - Vault Analysis│     │ - Email Sending │
+│ - Calendar Sync │     │ - Plan Creation │     │ - Social Posts  │
+│ - Social Feed   │     │ - Task Priority │     │ - Transactions  │
 └─────────────────┘     └─────────────────┘     └─────────────────┘
         │                       │                       │
         ▼                       ▼                       ▼
@@ -28,171 +28,172 @@ All while keeping you in control through a Human-in-the-Loop approval workflow.
                          /vault/Approved
 ```
 
-## Quick Start
+## Getting Started
 
-### Prerequisites
+### System Requirements
 
-- Python 3.13+
+- Python 3.13 or higher
 - [uv](https://docs.astral.sh/uv/) package manager
-- [Obsidian](https://obsidian.md/) (for viewing the vault)
+- [Obsidian](https://obsidian.md/) (vault interface)
 - Claude Code CLI
 
-### Installation
+### Setup Instructions
 
-1. **Clone and navigate to the project:**
+1. **Navigate to project directory:**
    ```bash
    cd AI_Employee_Hackathon
    ```
 
-2. **Install dependencies with uv:**
+2. **Install project dependencies:**
    ```bash
    uv sync
    ```
 
-3. **Copy environment template:**
+3. **Initialize environment configuration:**
    ```bash
    cp config/.env.example .env
    ```
 
-4. **Configure your credentials in `.env`:**
-   - Set up Gmail API credentials (see [Gmail Setup](#gmail-setup))
-   - Keep `DEV_MODE=true` during development!
+4. **Configure authentication in `.env`:**
+   - Configure Gmail API access (instructions in [Gmail Configuration](#gmail-configuration))
+   - Ensure `DEV_MODE=true` for safe testing!
 
-5. **Open the vault in Obsidian:**
-   - Open Obsidian
-   - Open folder as vault: `./vault`
+5. **Launch Obsidian workspace:**
+   - Start Obsidian
+   - Select "Open folder as vault"
+   - Choose `./vault` directory
 
-6. **Customize your AI Employee:**
-   - Edit `vault/Company_Handbook.md` with your preferences
-   - Edit `vault/Business_Goals.md` with your objectives
+6. **Personalize AI behavior:**
+   - Modify `vault/Company_Handbook.md` to set your preferences
+   - Update `vault/Business_Goals.md` with your priorities
 
-### Gmail Setup
+### Gmail Configuration
 
-1. Go to [Google Cloud Console](https://console.cloud.google.com/)
-2. Create a new project or select existing
-3. Enable the Gmail API
-4. Create OAuth 2.0 credentials (Desktop application)
-5. Download credentials and save as `config/credentials.json`
-6. Add Client ID and Secret to your `.env` file
+1. Navigate to [Google Cloud Console](https://console.cloud.google.com/)
+2. Initialize a new project or choose an existing one
+3. Activate the Gmail API service
+4. Generate OAuth 2.0 credentials (Desktop app type)
+5. Download credential file and place as `config/credentials.json`
+6. Transfer Client ID and Secret to `.env` configuration
 
-## Project Structure
+## Directory Organization
 
 ```
 AI_Employee_Hackathon/
-├── .claude/                # Claude Code configuration
-├── .specify/               # Spec-Kit Plus templates
-├── skills/                 # AI Employee skills (SKILL.md files)
+├── .claude/                # Claude Code settings
+├── .specify/               # Spec-Kit Plus configurations
+├── skills/                 # Modular AI capabilities (SKILL.md)
 ├── backend/
-│   ├── watchers/           # Data source monitors
-│   ├── mcp_servers/        # Action executors
-│   ├── orchestrator/       # Main coordination logic
-│   └── utils/              # Shared utilities
-├── vault/                  # Obsidian vault (your dashboard)
-│   ├── Dashboard.md        # Main status view
-│   ├── Company_Handbook.md # Your preferences & rules
-│   ├── Business_Goals.md   # Current objectives
-│   ├── Inbox/              # Raw incoming items
-│   ├── Needs_Action/       # Items requiring AI processing
-│   ├── Plans/              # AI-generated action plans
-│   ├── Pending_Approval/   # Awaiting your approval
-│   ├── Approved/           # Ready for execution
-│   ├── Rejected/           # Declined actions
-│   ├── Done/               # Completed actions
-│   ├── Logs/               # System logs
-│   ├── Briefings/          # Daily CEO briefings
-│   └── Accounting/         # Financial records
+│   ├── watchers/           # Input monitoring systems
+│   ├── mcp_servers/        # Task execution modules
+│   ├── orchestrator/       # Central coordination engine
+│   └── utils/              # Common utilities
+├── vault/                  # Obsidian workspace (control center)
+│   ├── Dashboard.md        # Overview interface
+│   ├── Company_Handbook.md # Configuration & guidelines
+│   ├── Business_Goals.md   # Strategic objectives
+│   ├── Inbox/              # Incoming data stream
+│   ├── Needs_Action/       # Processing queue
+│   ├── Plans/              # Generated strategies
+│   ├── Pending_Approval/   # Review queue
+│   ├── Approved/           # Execution queue
+│   ├── Rejected/           # Declined tasks
+│   ├── Done/               # Completed activities
+│   ├── Logs/               # Activity records
+│   ├── Briefings/          # Executive summaries
+│   └── Accounting/         # Transaction history
 ├── config/
-│   ├── .env.example        # Environment template
-│   ├── mcp.json            # MCP server configuration
-│   └── rate_limits.json    # Rate limiting settings
-├── scripts/                # Utility scripts
-├── docs/                   # Documentation
-└── tests/                  # Test suite
+│   ├── .env.example        # Configuration template
+│   ├── mcp.json            # MCP server settings
+│   └── rate_limits.json    # Throttling configuration
+├── scripts/                # Helper utilities
+├── docs/                   # Project documentation
+└── tests/                  # Testing suite
 ```
 
-## Safety Features
+## Built-in Safeguards
 
-### DEV_MODE (Default: ON)
+### Development Mode (Enabled by Default)
 
-When `DEV_MODE=true`:
-- No real emails are sent
-- No real payments are processed
-- No real social media posts are made
-- All actions are logged for review
+With `DEV_MODE=true`:
+- Email dispatch is simulated
+- Financial transactions are disabled
+- Social media publishing is prevented
+- Complete action logging for audit
 
-**Always keep DEV_MODE=true during development!**
+**Keep DEV_MODE=true during initial setup and testing!**
 
-### Human-in-the-Loop (HITL)
+### Human-in-the-Loop Approval System
 
-Sensitive actions require your explicit approval:
+Critical operations require manual authorization:
 
-1. AI creates a plan in `/vault/Plans/`
-2. Plan moves to `/vault/Pending_Approval/`
-3. You review and move to `/vault/Approved/` or `/vault/Rejected/`
-4. Only approved actions are executed
+1. AI generates strategy in `/vault/Plans/`
+2. Strategy queued in `/vault/Pending_Approval/`
+3. Manual review → move to `/vault/Approved/` or `/vault/Rejected/`
+4. System executes only approved items
 
-**Never auto-approved:**
-- Payments to new recipients
-- Amounts over $100
-- Bulk sends (>5 recipients)
-- Social media posts
-- Contracts/agreements
+**Always requires approval:**
+- Financial transfers to new payees
+- Transactions exceeding $100
+- Mass communications (>5 recipients)
+- Public social media activity
+- Legal documents/commitments
 
-### Rate Limits
+### Automatic Rate Limiting
 
-Built-in protection against runaway automation:
-- Email: 10 sends/hour
-- Payments: 3 transactions/hour
-- Social: 5 posts/day/platform
+Protection against excessive automation:
+- Email: Maximum 10 per hour
+- Payments: Maximum 3 per hour
+- Social: Maximum 5 posts daily per platform
 
-Configure in `config/rate_limits.json`.
+Adjust limits in `config/rate_limits.json`.
 
-## Development
+## Development Workflow
 
-### Running Tests
+### Execute Test Suite
 
 ```bash
 uv run pytest
 ```
 
-### Linting
+### Code Quality Checks
 
 ```bash
 uv run ruff check .
 uv run ruff format .
 ```
 
-### Type Checking
+### Static Type Analysis
 
 ```bash
 uv run mypy backend/
 ```
 
-## Tier Progression
+## Implementation Roadmap
 
-This project is designed for incremental development:
+Progressive feature deployment strategy:
 
-| Tier | Hours | Features |
+| Level | Timeline | Capabilities |
 |------|-------|----------|
-| **Bronze** | 8-12 | Basic vault, 1 watcher, 2-3 skills |
-| **Silver** | 20-30 | 2+ watchers, MCP actions, HITL workflow |
-| **Gold** | 40+ | Odoo, social media, CEO briefings |
-| **Platinum** | 60+ | Cloud deployment, mobile notifications |
+| **Bronze** | 8-12 hrs | Core vault setup, single watcher, 2-3 skills |
+| **Silver** | 20-30 hrs | Multiple watchers, MCP integration, HITL flow |
+| **Gold** | 40+ hrs | Odoo ERP, social platforms, executive briefings |
+| **Platinum** | 60+ hrs | Cloud infrastructure, push notifications |
 
-See `.specify/memory/constitution.md` for full tier requirements.
+Reference `.specify/memory/constitution.md` for complete tier specifications.
 
-## Architecture Principles
+## Design Philosophy
 
-1. **Local-First**: All data stays in your Obsidian vault
-2. **Privacy-Centric**: Credentials in `.env`, never in code
-3. **Separation of Concerns**: Perception → Reasoning → Action
-4. **Skills as First-Class Citizens**: All AI capabilities are modular skills
-5. **Human-in-the-Loop**: You approve sensitive actions
-6. **Fail-Safe**: DEV_MODE prevents accidental real actions
+1. **Local-First Architecture**: Complete data sovereignty in your Obsidian vault
+2. **Privacy by Design**: Credentials isolated in `.env`, excluded from version control
+3. **Clear Layer Separation**: Perception → Intelligence → Execution
+4. **Modular Skill System**: All AI functions implemented as discrete, reusable skills
+5. **Approval-Based Execution**: Manual authorization for sensitive operations
+6. **Safe Defaults**: DEV_MODE prevents unintended live actions
 
-## Contributing
+## Contributing Guidelines
 
-See `.specify/memory/constitution.md` for development principles and coding standards.
+Refer to `.specify/memory/constitution.md` for development standards and best practices.
 
 ## License
 
@@ -200,4 +201,4 @@ MIT
 
 ---
 
-Built for the Personal AI Employee Hackathon
+Developed for the Personal AI Employee Hackathon
